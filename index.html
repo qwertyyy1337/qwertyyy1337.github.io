@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jordan Salvador | SOC Analyst L1 Portfolio</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+      --badge: #1f2937;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); max-width: 680px; }
+    h2 {
+      font-size: 1.25rem;
+      margin: 2rem 0 1rem;
+      color: var(--accent);
+    }
+    .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill {
+      background: var(--badge);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+    .status {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="tag">Disponible para rol SOC Analyst L1</span>
+      <h1>Jordan Salvador</h1>
+      <p class="subtitle">
+        Estudiante de Licenciatura en Ciberseguridad (UNSO) · Cisco CCST Cybersecurity ·
+        Enfoque en monitoreo SIEM (Sentinel / KQL), análisis forense en Windows (DFIR),
+        triage de phishing y análisis de tráfico de red.
+      </p>
+    </header>
+
+    <section>
+      <h2>Stack Técnico y Fundamentos</h2>
+      <div class="skills">
+        <span class="skill">SIEM &amp; KQL (Sentinel / Wazuh)</span>
+        <span class="skill">Windows DFIR (EZTools / KAPE / Registry)</span>
+        <span class="skill">Wireshark &amp; Análisis PCAP</span>
+        <span class="skill">Triage de Phishing (SPF/DKIM/DMARC)</span>
+        <span class="skill">MITRE ATT&amp;CK</span>
+        <span class="skill">Python (Automatización)</span>
+        <span class="skill">Kali Linux &amp; Windows Event Logs</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Proyectos e Investigaciones SOC</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h3>1. Laboratorio SIEM y Reglas de Detección</h3>
+            <p>Detección de fuerza bruta y ejecución sospechosa en Windows con mapeo a MITRE ATT&amp;CK y guía de escalamiento.</p>
+          </div>
+          <span class="status">Próximamente</span>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>2. Investigación de Phishing + Playbook L1</h3>
+            <p>Análisis de cabeceras, enlaces en sandbox, extracción de IOCs y flujo reutilizable de triage.</p>
+          </div>
+          <span class="status">Próximamente</span>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>3. Análisis Forense de Red (PCAP)</h3>
+            <p>Reconstrucción de línea de tiempo de un incidente real con Wireshark e identificación de tráfico malicioso.</p>
+          </div>
+          <span class="status">Próximamente</span>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>4. Investigación Forense en Windows (DFIR)</h3>
+            <p>Rastreo de persistencia en Registro, evidencia de ejecución (Prefetch/Amcache) y Event IDs clave.</p>
+          </div>
+          <span class="status">Próximamente</span>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>5. Script en Python para Enriquecimiento de Alertas</h3>
+            <p>Automatización de consultas a VirusTotal y AbuseIPDB para acelerar el triage de IPs y hashes.</p>
+          </div>
+          <span class="status">Próximamente</span>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>Portfolio SOC L1 · @qwertyyy1337</span>
+      <span><a href="https://github.com/qwertyyy1337" target="_blank">GitHub</a></span>
+    </footer>
+  </div>
+</body>
+</html>
