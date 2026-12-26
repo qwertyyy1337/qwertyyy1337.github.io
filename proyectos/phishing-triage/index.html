@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Caso #02: Phishing Andreani + Playbook L1 | QWERTYYY1337</title>
+  <style>
+    :root {
+      --bg: #111214;
+      --surface: #17191d;
+      --border: #262930;
+      --text: #d8d8dc;
+      --muted: #9ca3af;
+      --heading: #f4f4f5;
+      --soft-red: #c97a7a;
+      --soft-amber: #c4a46c;
+      --soft-green: #7da68b;
+      --code-bg: #0c0d0f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      padding: 2.5rem 1.25rem 4.5rem;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    .back {
+      display: inline-block;
+      margin-bottom: 1.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .back:hover { color: var(--heading); }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+    .tag {
+      font-size: 0.76rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag-tp { color: var(--soft-red); border-color: rgba(201, 122, 122, 0.35); }
+    .tag-sev { color: var(--soft-amber); border-color: rgba(196, 164, 108, 0.35); }
+    h1 {
+      font-size: 1.72rem;
+      font-weight: 600;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .lead { color: var(--muted); font-size: 0.97rem; }
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.65rem;
+      margin-top: 1.35rem;
+    }
+    .meta-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.7rem 0.9rem;
+    }
+    .meta-label { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .meta-value { font-size: 0.9rem; color: var(--heading); margin-top: 0.15rem; }
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--heading);
+      margin: 2.5rem 0 0.9rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 0.95rem; }
+    ul { padding-left: 1.25rem; margin-bottom: 1.1rem; }
+    li { margin-bottom: 0.6rem; }
+    .note {
+      background: var(--surface);
+      border-left: 3px solid var(--soft-amber);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.95rem 1.1rem;
+      margin: 1.1rem 0 1.35rem;
+      font-size: 0.94rem;
+    }
+    .note-red { border-left-color: var(--soft-red); }
+    figure {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.65rem;
+      margin: 1.1rem 0 1.25rem;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+    }
+    figcaption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+    }
+    code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      color: #d4d4d8;
+      word-break: break-all;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .step-title {
+      color: var(--soft-green);
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: #ffffff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="../../index.html">&larr; Volver al portfolio</a>
+
+    <header>
+      <div class="tags">
+        <span class="tag tag-tp">Verdadero Positivo &middot; Phishing</span>
+        <span class="tag tag-sev">Severidad: Alta</span>
+        <span class="tag">MITRE ATT&amp;CK: T1566.002 &middot; T1608.001</span>
+      </div>
+      <h1>Análisis de un Phishing real (falso Andreani) + Playbook L1 🤓</h1>
+      <p class="lead">
+        Agarré un mail que me cayó en Spam haciéndose pasar por Andreani y lo desarmé entero para mostrar cómo
+        lo investigaría en un turno real de SOC Nivel 1. Terminó teniendo un par de trucos bastante copados:
+        SPF en verde a propósito, IP limpia en VirusTotal y un bucket de Google Cloud Storage.
+      </p>
+
+      <div class="meta-row">
+        <div class="meta-item">
+          <div class="meta-label">Fecha del mail</div>
+          <div class="meta-value">30 Nov 2026 &middot; 15:59</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Vector</div>
+          <div class="meta-value">Spearphishing Link (Email)</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Marca suplantada</div>
+          <div class="meta-value">Andreani (AR)</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Herramientas</div>
+          <div class="meta-value">Headers, AbuseIPDB, VirusTotal</div>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Resumen rápido (TL;DR)</h2>
+      <p>
+        El mail te quiere hacer creer que tenés un paquete frenado en Andreani para que toques el botón y
+        entregues tus datos. Lo copado de este caso es que, si mirás por arriba y solo tirás la IP
+        (<code>185.39.204[.]21</code>) en VirusTotal o AbuseIPDB, te da 0/92 Clean y 0% de abuso.
+        Si estás apurado capaz lo cerrás como Falso Positivo, pero apenas te ponés a leer las cabeceras y el link
+        salta al toque que es un Verdadero Positivo clarísimo 👍.
+      </p>
+      <div class="note note-red">
+        Lo más interesante que encontré 🤓: el atacante combinó 3 cosas para zafar de los filtros:
+        1. SPF PASS usando un subdominio propio que no coincide con el <code>From:</code>,
+        2. un VPS en Turquía sin historial previo en listas negras, y
+        3. el enlace final alojado en Google Cloud Storage (<code>storage[.]googleapis[.]com</code>)
+        para colgarse de la reputación de Google.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Mirando el mail (Ingeniería Social)</h2>
+      <figure>
+        <img src="img/01-correo-phishing.png" alt="Captura anotada del correo falso de Andreani" />
+        <figcaption>Figura 1: El mail tal cual llegó (con mis datos tapados en negro por OPSEC).</figcaption>
+      </figure>
+      <ul>
+        <li>[1] Truco del Display Name: arriba dice <code>Andreani&reg;</code>, pero el correo real es <code>info@ldrvhala[.]com</code> saliendo por un subdominio rarísimo en <code>dpdns[.]org</code> (un DNS dinámico gratis). Nada que ver con Andreani.</li>
+        <li>[2] Código inventado y saludo automático: te tiran un número de seguimiento cualquiera (<code>AND-741161514-AR</code>) y agarran el usuario de tu mail como saludo para parecer legítimos.</li>
+        <li>[3] Apuro para que no pienses: meten presión con "evitar demoras adicionales" y te clavan dos botones rojos gigantes que apuntan al mismo lugar.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Cabeceras técnicas: por qué SPF dio PASS si es trucho? 🤓</h2>
+      <figure>
+        <img src="img/02-cabeceras-auth.png" alt="Captura anotada de cabeceras del correo" />
+        <figcaption>Figura 2: Cabeceras originales donde se ve la desalineación entre Return-Path y Header From.</figcaption>
+      </figure>
+      <ul>
+        <li>[1] Header <code>From</code>: declara <code>info@ldrvhala[.]com</code>. Además, si mirás el <code>Message-ID</code> arriba de todo, aparece un tercer dominio random (<code>ouapkhe9ws[.]org</code>), re típico de envíos masivos automatizados.</li>
+        <li>[2] El combo tramposo (<code>SPF: PASS</code>, <code>DKIM: FAIL</code>, <code>DMARC: FAIL</code>): acá es donde muchos se comen el amague. Que SPF dé PASS no quiere decir que el mail sea posta: SPF solo revisa el <code>Return-Path</code> (el sobre técnico SMTP), no el <code>From:</code> que ve la víctima.</li>
+        <li>[3] Desalineación e IP real: el <code>Return-Path</code> es <code>vcxzpoiuytrew.vbgtyhnujmiko.myheaveng.dpdns[.]org</code> y el salto <code>Received</code> nos tira la IP posta desde donde salió: <code>185.39.204[.]21</code>.</li>
+        <li>[4] La explicación exacta: como el atacante controla ese subdominio en <code>dpdns[.]org</code>, armó su propio SPF autorizando a <code>185.39.204[.]21</code> (por eso dio PASS). Pero DKIM falló con <code>permerror (no key for signature)</code> en <code>ldrvhala[.]com</code> (encima usando <code>rsa-sha1</code>, re viejo) y DMARC falló porque nada quedó alineado con el dominio del <code>From:</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Chequeando la IP en AbuseIPDB y VirusTotal</h2>
+      <figure>
+        <img src="img/03-reputacion-ip.png" alt="Consulta de la IP en AbuseIPDB" />
+        <figcaption>Figura 3: AbuseIPDB devolvió 0% Low Risk (y en VirusTotal también dio 0/92 Clean).</figcaption>
+      </figure>
+      <ul>
+        <li>[1] 0% en AbuseIPDB y 0/92 en VirusTotal: la regla básica de SOC es que no tenga reportes no significa que sea seguro 👍. Si cerrás la alerta solo mirando el verde de VirusTotal, te comés un Falso Negativo de manual.</li>
+        <li>[2] Hosting / VPS comercial: la IP es de <code>GLOBAL CONNECTIVITY SOLUTIONS LLP</code> (<code>AS215540</code>), clasificado como Data Center/Web Hosting/Transit. Cero relación con los servidores de Andreani.</li>
+        <li>[3] Infraestructura descartable: el hostname actual (<code>fghkdtyfgh.mypsx[.]net</code>) ya ni coincide con el rDNS del día en que mandaron el mail. Rotan VPS y DNS dinámicos todo el tiempo para no quedar quemados.</li>
+        <li>[4] País que no cierra por ningún lado: sale desde Estambul, Turquía. Bastante raro que Andreani Argentina mande avisos desde un data center turco 👀.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. El enlace del botón rojo (Living off Trusted Sites)</h2>
+      <p>
+        En vez de hacer clic (ni loco hago clic en mi PC real), abrí el archivo <code>.eml</code> en texto plano,
+        busqué <code>href=</code> y me encontré con esto (ya con defang para que nadie lo abra sin querer):
+      </p>
+      <div class="note">
+        <code>hxxps://storage[.]googleapis[.]com/dmnusfclick/dmnusfclick.html#4DbwOE148005OSAF1816ahkfhywvfx2204ZHBVFERKUGIEBID592683OLYV182330A25</code>
+      </div>
+      <ul>
+        <li>Abuso de Google Cloud Storage: muy vivo el atacante. En vez de usar un dominio nuevo fácil de bloquear, subió el HTML malicioso (<code>dmnusfclick.html</code>) a un bucket público de <code>storage[.]googleapis[.]com</code>. Así zafa de muchos filtros aprovechando el HTTPS y la reputación de Google (técnica conocida como Living off Trusted Sites).</li>
+        <li>Detalle nerd que me voló la cabeza 🤓: si mirás adentro de lo que viene después del <code>#</code>, aparecen los números <code>2204</code> y <code>592683</code>, que son exactamente los mismos números del <code>Return-Path</code> (<code>2204-592683@...</code>). Eso confirma que usan un ID único por víctima para saber quién tocó el link y redirigirlo por JavaScript en el navegador (y como nada después del <code>#</code> viaja al servidor en la petición HTTP, esquivan varias reglas simples de inspección).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. IOCs que saqué (con Defang)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Indicador</th>
+            <th>Para qué se usó</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>IPv4</td>
+            <td><code>185.39.204[.]21</code></td>
+            <td>Servidor SMTP de salida (AS215540, Estambul, Turquía)</td>
+          </tr>
+          <tr>
+            <td>Dominio (From)</td>
+            <td><code>ldrvhala[.]com</code></td>
+            <td>Remitente falso suplantando a Andreani (DKIM permerror)</td>
+          </tr>
+          <tr>
+            <td>Dominio (Return-Path)</td>
+            <td><code>vcxzpoiuytrew.vbgtyhnujmiko.myheaveng.dpdns[.]org</code></td>
+            <td>Subdominio de DNS dinámico usado para lograr SPF PASS</td>
+          </tr>
+          <tr>
+            <td>Dominio (Message-ID)</td>
+            <td><code>pdr8-services-05v.prod.ouapkhe9ws[.]org</code></td>
+            <td>Dominio aleatorio visto en el Message-ID</td>
+          </tr>
+          <tr>
+            <td>URL (Bucket GCP)</td>
+            <td><code>hxxps://storage[.]googleapis[.]com/dmnusfclick/dmnusfclick.html</code></td>
+            <td>Payload HTML alojado en Google Cloud Storage</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>7. ¿Qué haría yo en un SOC real? (Contención + MITRE)</h2>
+      <ul>
+        <li>Mapeo MITRE ATT&amp;CK: lo etiquetaría como <code>T1566.002</code> (Spearphishing Link) y <code>T1608.001</code> (Stage Capabilities en servicios cloud legítimos).</li>
+        <li>Buscar y purgar: lo primero que haría es tirar una búsqueda en el SIEM / Exchange / Defender para ver si le llegó este mismo mail a alguien más de la empresa (filtrando por <code>185.39.204[.]21</code>, <code>ldrvhala[.]com</code> o <code>/dmnusfclick/</code>) y borrarlos de todas las casillas.</li>
+        <li>Bloqueos con criterio: bloquearía la IP y <code>ldrvhala[.]com</code> en el Secure Email Gateway. En el proxy bloquearía únicamente la ruta <code>storage.googleapis.com/dmnusfclick/*</code>, pero jamás todo <code>storage.googleapis.com</code> porque si no rompés mil cosas legítimas de la empresa 👍.</li>
+        <li>Chequear si alguien cayó: revisaría los logs de proxy, DNS y EDR para confirmar si algún usuario llegó a hacer clic. Si alguien entró o puso credenciales, revocaría sesiones activas, forzaría cambio de contraseña y escalaría al toque a Nivel 2.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. ¿Cómo encaro un triage de phishing? (Mi Playbook L1)</h2>
+
+      <div class="step">
+        <div class="step-title">Paso 1 &middot; No tocar nada a ciegas</div>
+        <p>Lo primero que hago es pedir o bajar el <code>.eml</code> original y nunca hacer clic ni abrir adjuntos en mi equipo. Miro rápido el Display Name contra la dirección real, si meten apuro raro y si el usuario de verdad esperaba ese correo.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 2 &middot; Revisar cabeceras y alineamiento</div>
+        <p>Chequeo <code>SPF</code>, <code>DKIM</code> y <code>DMARC</code> fijándome siempre si el <code>Return-Path</code> coincide con el <code>From</code>. Saco la IP de origen real del salto <code>Received</code> y miro por las dudas si pusieron un <code>Reply-To</code> distinto.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 3 &middot; Enriquecer IOCs con cabeza</div>
+        <p>Paso la IP, dominios, URLs y hashes por VirusTotal, AbuseIPDB y urlscan.io. No me quedo solo con el puntaje: miro el país, el ASN, qué tan nuevo es el dominio y si están abusando de servicios cloud legítimos.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 4 &middot; Decidir, contener y escalar 👍</div>
+        <p>
+          Si es Falso Positivo, dejo anotada la evidencia y cierro el ticket.<br />
+          Si es Verdadero Positivo sin clic, purgo mails iguales, bloqueo los IOCs y le aviso al usuario.<br />
+          Si alguien hizo clic o entregó credenciales, revoco sesiones/MFA, reseteo contraseña, documento todos los IOCs con defang y escalo enseguida a SOC Nivel 2.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Caso SOC L1 #02 &middot; @qwertyyy1337</span>
+      <span><a href="../../index.html">Volver al inicio</a></span>
+    </footer>
+  </div>
+</body>
+</html>
