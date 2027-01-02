@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Caso #05: Script Python para Enriquecer Alertas SOC | QWERTYYY1337</title>
+  <style>
+    :root {
+      --bg: #111214;
+      --surface: #17191d;
+      --border: #262930;
+      --text: #d8d8dc;
+      --muted: #9ca3af;
+      --heading: #f4f4f5;
+      --soft-red: #c97a7a;
+      --soft-amber: #c4a46c;
+      --soft-green: #7da68b;
+      --code-bg: #0c0d0f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      padding: 2.5rem 1.25rem 4.5rem;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    .back {
+      display: inline-block;
+      margin-bottom: 1.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .back:hover { color: var(--heading); }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+    .tag {
+      font-size: 0.76rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag-ok { color: var(--soft-green); border-color: rgba(125, 166, 139, 0.35); }
+    .tag-amber { color: var(--soft-amber); border-color: rgba(196, 164, 108, 0.35); }
+    h1 {
+      font-size: 1.72rem;
+      font-weight: 600;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .lead { color: var(--muted); font-size: 0.97rem; }
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.65rem;
+      margin-top: 1.35rem;
+    }
+    .meta-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.7rem 0.9rem;
+    }
+    .meta-label { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .meta-value { font-size: 0.9rem; color: var(--heading); margin-top: 0.15rem; }
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--heading);
+      margin: 2.5rem 0 0.9rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 0.95rem; }
+    ul { padding-left: 1.25rem; margin-bottom: 1.1rem; }
+    li { margin-bottom: 0.6rem; }
+    .note {
+      background: var(--surface);
+      border-left: 3px solid var(--soft-amber);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.95rem 1.1rem;
+      margin: 1.1rem 0 1.35rem;
+      font-size: 0.94rem;
+    }
+    .note-green { border-left-color: var(--soft-green); }
+    figure {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.65rem;
+      margin: 1.1rem 0 1.25rem;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+    }
+    figcaption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+    }
+    code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      color: #d4d4d8;
+      word-break: break-all;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.1rem;
+      overflow-x: auto;
+      margin: 1rem 0 1.35rem;
+      line-height: 1.55;
+    }
+    pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-size: 0.83rem;
+      word-break: normal;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .step-title {
+      color: var(--soft-green);
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: #ffffff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="../../index.html">&larr; Volver al portfolio</a>
+
+    <header>
+      <div class="tags">
+        <span class="tag tag-ok">Python 3 &middot; Automatización SOC</span>
+        <span class="tag tag-amber">VirusTotal v3 &middot; AbuseIPDB v2</span>
+        <span class="tag">SOAR casero / Triage L1</span>
+      </div>
+      <h1>Script en Python para enriquecer alertas SOC (VirusTotal + AbuseIPDB) 🤓</h1>
+      <p class="lead">
+        Después de investigar a mano la IP del caso de phishing de Andreani, armé este script en Python para no
+        tener que abrir mil pestañas cada vez que cae una alerta. Le tirás una IP por consola, consulta las APIs
+        de VirusTotal y AbuseIPDB y te escupe un resumen con defang listo para pegar en un ticket 👍.
+      </p>
+
+      <div class="meta-row">
+        <div class="meta-item">
+          <div class="meta-label">Lenguaje</div>
+          <div class="meta-value">Python 3 (requests, dotenv)</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">APIs integradas</div>
+          <div class="meta-value">VirusTotal v3 &middot; AbuseIPDB v2</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Seguridad</div>
+          <div class="meta-value">.env + .gitignore + RFC 1918</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Objetivo</div>
+          <div class="meta-value">Acelerar triage de IPs en SOC L1</div>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. ¿Por qué armé esta herramienta?</h2>
+      <p>
+        En un turno real de SOC Nivel 1 te caen decenas de alertas con IPs externas. Abrir VirusTotal y AbuseIPDB
+        a mano una por una te come tiempo y encima es fácil olvidarse de hacer defang antes de pegar la IP en un
+        ticket. La idea fue armar un script liviano, fácil de leer y sin librerías pesadas que haga todo en 2 segundos.
+      </p>
+      <div class="note note-green">
+        Dato copado cuando lo probé con la IP del Caso #02 (<code>185.39.204[.]21</code>) 👀: unos días antes el
+        hostname era <code>fghkdtyfgh.mypsx[.]net</code> y al correr mi script ya había rotado de nuevo a
+        <code>bilmanz.mladizamakedonija.de[.]com</code>. Confirmación en vivo de que esa infraestructura rota
+        dominios todo el tiempo para no quedar quemada.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Prueba real en consola</h2>
+      <figure>
+        <img src="img/01-terminal-demo.png" alt="Ejecución real de soc_enrich.py consultando 185.39.204.21" />
+        <figcaption>Figura 1: Ejecución real contra la IP del caso Andreani usando entorno virtual (venv) y claves desde .env 👍.</figcaption>
+      </figure>
+      <ul>
+        <li>Salida limpia y directa: muestra detecciones de VirusTotal, ASN, país, score de AbuseIPDB, tipo de uso (Data Center/Hosting) y hostnames actuales.</li>
+        <li>Defang automático: en el encabezado ya devuelve <code>185.39.204[.]21</code> para copiar y pegar sin riesgo.</li>
+        <li>Veredicto con criterio SOC: si los puntajes dan 0, no imprime "seguro"; te recuerda validar país, ASN y contexto del evento para evitar Falsos Negativos.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Detalles técnicos y buenas prácticas que sumé</h2>
+      <div class="step">
+        <div class="step-title">Manejo seguro de secretos (.env + .gitignore)</div>
+        <p>Las API Keys nunca quedan escritas en el código. Se leen con <code>python-dotenv</code> y <code>os.getenv()</code> desde un archivo <code>.env</code> local que está bloqueado en <code>.gitignore</code> para no filtrarlo nunca en GitHub.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Filtro de IPs privadas (RFC 1918) y validación</div>
+        <p>Uso el módulo nativo <code>ipaddress</code> para verificar que el argumento sea una IP válida y cortar la ejecución si alguien pasa una IP privada (como <code>192.168.1.10</code>). Así no gastás cuota de API ni mandás datos de red interna hacia afuera.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Funciones separadas y timeouts</div>
+        <p>Cada API tiene su propia función (<code>check_virustotal</code> y <code>check_abuseipdb</code>) con <code>timeout=15</code> y <code>raise_for_status()</code> para que el script no se quede colgado si un servicio falla y avise el código HTTP exacto (como un 401, 422 o 429).</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Código fuente (soc_enrich.py)</h2>
+      <pre><code>import ipaddress
+import os
+import sys
+import requests
+from dotenv import load_dotenv
+
+load_dotenv()
+VT_API_KEY = os.getenv("VT_API_KEY")
+ABUSE_API_KEY = os.getenv("ABUSEIPDB_API_KEY")
+
+
+def defang(ip: str) -&gt; str:
+    partes = ip.rsplit(".", 1)
+    return f"{partes[0]}[.]{partes[1]}" if len(partes) == 2 else ip
+
+
+def check_virustotal(ip: str) -&gt; dict:
+    url = f"https://www.virustotal.com/api/v3/ip_addresses/{ip}"
+    headers = {"x-apikey": VT_API_KEY}
+    r = requests.get(url, headers=headers, timeout=15)
+    r.raise_for_status()
+    attrs = r.json()["data"]["attributes"]
+    stats = attrs.get("last_analysis_stats", {})
+    total = sum(stats.values())
+    return {
+        "malicious": stats.get("malicious", 0),
+        "suspicious": stats.get("suspicious", 0),
+        "total": total,
+        "country": attrs.get("country", "N/A"),
+        "asn": attrs.get("asn", "N/A"),
+        "owner": attrs.get("as_owner", "N/A"),
+    }
+
+
+def check_abuseipdb(ip: str) -&gt; dict:
+    url = "https://api.abuseipdb.com/api/v2/check"
+    headers = {"Key": ABUSE_API_KEY, "Accept": "application/json"}
+    params = {"ipAddress": ip, "maxAgeInDays": 90}
+    r = requests.get(url, headers=headers, params=params, timeout=15)
+    r.raise_for_status()
+    d = r.json()["data"]
+    return {
+        "score": d.get("abuseConfidenceScore", 0),
+        "reports": d.get("totalReports", 0),
+        "country": d.get("countryCode", "N/A"),
+        "isp": d.get("isp", "N/A"),
+        "usage": d.get("usageType", "N/A"),
+        "hostnames": d.get("hostnames", []),
+    }
+
+
+def main():
+    if len(sys.argv) != 2:
+        print("Uso: python soc_enrich.py &lt;direccion_ip&gt;")
+        sys.exit(1)
+
+    ip_str = sys.argv[1].strip()
+
+    try:
+        ip_obj = ipaddress.ip_address(ip_str)
+        if ip_obj.is_private:
+            print(f"[!] {ip_str} es una IP privada/interna. No corresponde consultarla en OSINT.")
+            sys.exit(0)
+    except ValueError:
+        print(f"[!] '{ip_str}' no es una dirección IP válida.")
+        sys.exit(1)
+
+    if not VT_API_KEY or not ABUSE_API_KEY:
+        print("[!] Faltan VT_API_KEY o ABUSEIPDB_API_KEY en el archivo .env")
+        sys.exit(1)
+
+    print(f"\n=== Enriquecimiento SOC L1 para {defang(ip_str)} ===")
+
+    vt = check_virustotal(ip_str)
+    ab = check_abuseipdb(ip_str)
+
+    print("\n[VirusTotal]")
+    print(f"  Detecciones : {vt['malicious']}/{vt['total']} maliciosas ({vt['suspicious']} sospechosas)")
+    print(f"  ASN / Owner : AS{vt['asn']} - {vt['owner']} ({vt['country']})")
+
+    print("\n[AbuseIPDB - últimos 90 días]")
+    print(f"  Score abuso : {ab['score']}% ({ab['reports']} reportes)")
+    print(f"  ISP / Uso   : {ab['isp']} | {ab['usage']} ({ab['country']})")
+    if ab["hostnames"]:
+        print(f"  Hostnames   : {', '.join(ab['hostnames'])}")
+
+    if vt["malicious"] &gt;= 3 or ab["score"] &gt;= 50:
+        veredicto = "ALTO RIESGO - Posible infraestructura maliciosa (evaluar bloqueo y escalamiento)"
+    elif vt["malicious"] &gt;= 1 or ab["score"] &gt; 0:
+        veredicto = "RIESGO MEDIO - Revisar contexto y logs internos"
+    else:
+        veredicto = "SIN REPORTES PÚBLICOS - No asumir seguro; validar país, ASN y contexto del evento"
+
+    print(f"\n[Veredicto preliminar]\n  {veredicto}\n")
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+    </section>
+
+    <section>
+      <h2>5. Cómo correrlo en local</h2>
+      <pre><code>python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install requests python-dotenv
+python soc_enrich.py 185.39.204.21</code></pre>
+      <p>
+        Antes de correrlo hay que crear un archivo <code>.env</code> en la raíz con <code>VT_API_KEY</code> y
+        <code>ABUSEIPDB_API_KEY</code>. Como mejora futura me gustaría sumarle lectura masiva desde un archivo
+        <code>ips.txt</code> y soporte para hashes SHA-256 :) .
+      </p>
+    </section>
+
+    <footer>
+      <span>Caso SOC L1 #05 &middot; @qwertyyy1337</span>
+      <span><a href="../../index.html">Volver al inicio</a></span>
+    </footer>
+  </div>
+</body>
+</html>
